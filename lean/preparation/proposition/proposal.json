@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(m)=\\frac{(6m)!}{(4m)!\\,m!}\\,\n     \\frac{\\Gamma(1+m/2)}{\\Gamma(1+3m/2)}.",
+      "id": "factorial-ratio",
+      "lean_fragment": "(Nat.factorial (6 * n) : ℝ) /\n      ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p\\ge 5$ and all positive integers $n$ and $k$",
+      "id": "prime-and-indices",
+      "lean_fragment": "∀ p n k : ℕ, Nat.Prime p → 5 ≤ p → 0 < n → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.",
+      "id": "integer-congruence",
+      "lean_fragment": "∃ upper lower : ℤ,\n      (upper : ℝ) = balaA347856 (n * p ^ k) ∧\n      (lower : ℝ) = balaA347856 (n * p ^ (k - 1)) ∧\n      Int.ModEq ((p : ℤ) ^ (3 * k)) upper lower",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b0e811c19c149fc0d2467f81afc9ba007afdef2",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the Gamma definition and expresses the full integer supercongruence for all primes p≥5 and all positive n and k.",
+      "credit": "Peter Bala entered the conjecture in revision 2 of OEIS A347856 on September 17, 2021. Roberto Blanco Gómez proves it in Corollary 1.4(a), Table 1 and §5.2 of DOI 10.5281/zenodo.23426707. TrureTuring's pinned OeisA347856BalaHalfIndexIntegral.result supplies whole-sequence integrality.",
+      "motivation": "Bala's conjecture concerns the change in an integral fractional-factorial ratio at successive multiplications of its index by a prime.",
+      "statement": "For a nonnegative integer $m$, define the sequence A347856 by\n\n$$\na(m)=\\frac{(6m)!}{(4m)!\\,m!}\\,\n     \\frac{\\Gamma(1+m/2)}{\\Gamma(1+3m/2)}.\n$$\n\nPeter Bala conjectured that the following congruence holds for every prime $p\\ge 5$ and all positive integers $n$ and $k$.\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$",
+      "title": "Bala’s supercongruence for OEIS A347856"
+    },
+    "zh": {
+      "contribution": "目标保留伽马函数定义，并对所有素数 p≥5 和正整数 n、k 表述完整的整数超同余。",
+      "credit": "Peter Bala 于 2021 年 9 月 17 日在 OEIS A347856 第 2 版写入猜想。Roberto Blanco Gómez 在 DOI 10.5281/zenodo.23426707 的推论 1.4(a)、表 1 与第 5.2 节证明该猜想。固定的 TrureTuring 声明证明全数列整性。",
+      "motivation": "Bala 的猜想考察整数值分数阶乘比在下标逐次乘以素数时满足的同余。",
+      "statement": "对非负整数 $m$，定义数列 A347856 如下。\n\n$$\na(m)=\\frac{(6m)!}{(4m)!\\,m!}\\,\n     \\frac{\\Gamma(1+m/2)}{\\Gamma(1+3m/2)}.\n$$\n\nPeter Bala 猜想，对每个素数 $p\\ge 5$ 和所有正整数 $n,k$，都有下列同余。\n\n$$\na(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.\n$$",
+      "title": "Bala 的 OEIS A347856 超同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062034-C9AC-oeis-a347856-bala-supercongruence",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at zero. For k=1 the lower index is n. Both odd and even n and multiples of p are allowed.",
+    "correspondence": {
+      "conclusion": "The integer values at n*p^k and n*p^(k-1) are congruent modulo p^(3*k).",
+      "correspondence": "The frozen English manuscript, Chinese publication text, and Lean target agree on the ratio, the quantifiers, both indices, and the modulus. The independent Lean check identifies the target with divisibility of the difference.",
+      "definitions": "The ratio uses ordinary natural factorials and the common real Gamma convention for fractional factorials.",
+      "hypotheses": "p is prime with p≥5, and n and k are positive integers.",
+      "reviewer": "site-review-MLThQYDkyDBAdMZTLMSH5RO6iP6n9K60dc-n8Cvz3YU",
+      "scope": "A347856's FORMULA supercongruence is the registered conjecture. The same entry's COMMENTS integrality and FORMULA generating-function algebraicity are distinct statements, as are the congruences of the sibling sequences.",
+      "source_statement": "OEIS A347856 revision 18, NAME and COMMENTS for the ratio, OFFSET for the index origin, and the FORMULA line beginning Conjectural congruences. Revision 2 establishes the author and original wording."
+    },
+    "dependencies": "The frozen Lean target uses Mathlib natural factorials, Nat.Prime, Real.Gamma and Int.ModEq. The independent Lean correspondence check uses the integrality result at TrureTuring 6a75e45ffa17e072af804ba14016546336421869.",
+    "domains": "Natural indices for the sequence, real values via Gamma, integer witnesses and integer congruence, and natural p, n and k with the stated restrictions.",
+    "nonvacuity": "p=5 and n=k=1 meet all hypotheses. The Gamma arguments are positive at all natural indices. Whole-sequence integrality supplies integer witnesses.",
+    "preparer": "site-publication-7b0e811c19c149fc0d2467f81afc9ba007afdef2",
+    "reviewer": "site-review-MLThQYDkyDBAdMZTLMSH5RO6iP6n9K60dc-n8Cvz3YU",
+    "source_sha256": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c",
+    "target_digest": "787f414c8d3d62fcd421fec494f6e8700f84f11021ce7813ea5bac53069ce872"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A347856/internal, revision 18 (November 5, 2025), %N (ratio), %C (gamma convention), %F (the line beginning “Conjectural congruences”), and %A (attribution and date).",
+    "path": "README.md",
+    "prior_credit": "Roberto Blanco Gómez proves the full supercongruence in Corollary 1.4(a), Table 1 (A347856), and Section 5.2 of the preprint dated October 16, 2026 (DOI 10.5281/zenodo.23426707). Its Corollary 1.5 proves the integrality of the terms at positive indices, and the term at zero is 1. The pinned TrureTuring OeisA347856BalaHalfIndexIntegral.result proves integrality at all nonnegative indices.",
+    "revision": "7b0e811c19c149fc0d2467f81afc9ba007afdef2",
+    "sha256": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c"
+  },
+  "source_digest": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c",
+  "sources": {
+    "README.md": {
+      "sha256": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.Prime.Defs\n\n/-- The factorial ratio in the NAME field of OEIS A347856. -/\nnoncomputable def balaA347856 (n : ℕ) : ℝ :=\n  (Nat.factorial (6 * n) : ℝ) /\n      ((Nat.factorial (4 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n    (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ p n k : ℕ, Nat.Prime p → 5 ≤ p → 0 < n → 0 < k →\n    ∃ upper lower : ℤ,\n      (upper : ℝ) = balaA347856 (n * p ^ k) ∧\n      (lower : ℝ) = balaA347856 (n * p ^ (k - 1)) ∧\n      Int.ModEq ((p : ℤ) ^ (3 * k)) upper lower\n",
+    "state": "preparing",
+    "target_digest": "787f414c8d3d62fcd421fec494f6e8700f84f11021ce7813ea5bac53069ce872"
+  },
+  "target_id": "proposition"
+}

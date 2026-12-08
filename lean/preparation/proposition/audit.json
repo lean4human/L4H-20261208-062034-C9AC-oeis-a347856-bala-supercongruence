@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 all factorials and Gamma(1) equal 1. Odd m retains the half-integer arguments.",
+      "clause": "factorial-ratio",
+      "conclusion": "The Lean definition gives the same factorial ratio as the OEIS NAME field and the Gamma convention in COMMENTS.",
+      "definitions": "The ordinary factorials have arguments 6m, 4m and m. The fractional factorials use the real Gamma function with arguments 1+m/2 and 1+3m/2.",
+      "dependencies": "The frozen Lean target uses Mathlib natural factorials, Nat.Prime, Real.Gamma and Int.ModEq. The independent Lean correspondence check uses the integrality result at TrureTuring 6a75e45ffa17e072af804ba14016546336421869.",
+      "hypotheses": "The index m is nonnegative. Both Gamma arguments are positive and all denominator factors are nonzero.",
+      "nonvacuity": "The sequence starts 1, 20, 990, in accord with the OEIS data.",
+      "quantifiers": "One real-valued term for each natural index.",
+      "scope_and_credit": "OEIS A347856 revision 18, NAME, COMMENTS and OFFSET. Peter Bala entered the conjecture in revision 2 of OEIS A347856 on September 17, 2021. Roberto Blanco Gómez proves it in Corollary 1.4(a), Table 1 and §5.2 of DOI 10.5281/zenodo.23426707. TrureTuring's pinned OeisA347856BalaHalfIndexIntegral.result supplies whole-sequence integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the lower power is p^0. The allowed range includes p dividing n.",
+      "clause": "prime-and-indices",
+      "conclusion": "The congruence obligation applies at each admissible triple.",
+      "definitions": "Nat.Prime is ordinary primality. The bound 5 ≤ p includes 5.",
+      "dependencies": "The frozen Lean target uses Mathlib natural factorials, Nat.Prime, Real.Gamma and Int.ModEq. The independent Lean correspondence check uses the integrality result at TrureTuring 6a75e45ffa17e072af804ba14016546336421869.",
+      "hypotheses": "The parameters n and k are positive, with either parity of n and without a coprimality condition.",
+      "nonvacuity": "Both (p,n,k)=(5,1,1) and (5,5,1) satisfy the source domain.",
+      "quantifiers": "All natural p, n and k that satisfy the displayed implications.",
+      "scope_and_credit": "The FORMULA line of revision 18 carries the same quantifiers as the FORMULA addition in revision 2. Peter Bala entered the conjecture in revision 2 of OEIS A347856 on September 17, 2021. Roberto Blanco Gómez proves it in Corollary 1.4(a), Table 1 and §5.2 of DOI 10.5281/zenodo.23426707. TrureTuring's pinned OeisA347856BalaHalfIndexIntegral.result supplies whole-sequence integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction in k-1 agrees with ordinary subtraction on k≥1. For k=1 the comparison is a(np) with a(n) modulo p^3.",
+      "clause": "integer-congruence",
+      "conclusion": "The modulus divides the larger-index value minus the preceding-level value. The two directions of this equivalence compile over the frozen target.",
+      "definitions": "Cast equalities link both terms to the real Gamma ratio. Int.ModEq expresses integer congruence with modulus p raised to 3k.",
+      "dependencies": "The frozen Lean target uses Mathlib natural factorials, Nat.Prime, Real.Gamma and Int.ModEq. The independent Lean correspondence check uses the integrality result at TrureTuring 6a75e45ffa17e072af804ba14016546336421869.",
+      "hypotheses": "The terms are integers by Blanco Gómez Corollary 1.5 or the independently compiled TrureTuring integrality declaration.",
+      "nonvacuity": "The integer witnesses exist by integrality. The source's p=11, n=k=1 example gives one instance of the modulus statement.",
+      "quantifiers": "For each allowed triple the existential integers are the unique integer values of the two specified terms.",
+      "scope_and_credit": "OEIS A347856 revision 18, FORMULA and its following EXAMPLE. Peter Bala entered the conjecture in revision 2 of OEIS A347856 on September 17, 2021. Roberto Blanco Gómez proves it in Corollary 1.4(a), Table 1 and §5.2 of DOI 10.5281/zenodo.23426707. TrureTuring's pinned OeisA347856BalaHalfIndexIntegral.result supplies whole-sequence integrality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8fda4b26c26d63058b63b2d2adfb4c99b7fdd009066849ae95cc999be7ab54e5",
+  "repository": "lean4human/L4H-20261208-062034-C9AC-oeis-a347856-bala-supercongruence",
+  "reviewer_operation": "site-review-MLThQYDkyDBAdMZTLMSH5RO6iP6n9K60dc-n8Cvz3YU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 18's NAME, COMMENTS, OFFSET and FORMULA fix the ratio and the complete congruence. Revision 2 records the same congruence entered by Peter Bala. The frozen proposition has all the source restrictions and both indices, and Int.ModEq gives integer divisibility by p^(3*k). Blanco Gómez's written proof applies with denominator d=2 and slopes 6, 1/2, 4, 1, 3/2 of signs +, +, -, -, -. Their signed sum is zero, and on odd indices the two fractional parts are both 1/2 and cancel. Corollary 1.5 supplies integrality, so the valuation bound of Theorem 1.1 implies the integer congruence for the entire domain. The fixed TrureTuring result establishes integrality and the independent Lean verification checks the correspondence to integer divisibility.",
+  "source_digest": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c",
+  "target_id": "proposition"
+}
