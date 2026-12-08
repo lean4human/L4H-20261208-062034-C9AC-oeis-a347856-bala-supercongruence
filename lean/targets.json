@@ -24,6 +24,30 @@
           "value": "该命题量化了下标反复乘以素数时整数项的变化。奇数下标对应含半整数自变量的阶乘比，每一步的模数扩大为原来的 $p^3$ 倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at zero. For k=1 the lower index is n. Both odd and even n and multiples of p are allowed.",
+        "correspondence": {
+          "conclusion": "The integer values at n*p^k and n*p^(k-1) are congruent modulo p^(3*k).",
+          "correspondence": "The frozen English manuscript, Chinese publication text, and Lean target agree on the ratio, the quantifiers, both indices, and the modulus. The independent Lean check identifies the target with divisibility of the difference.",
+          "definitions": "The ratio uses ordinary natural factorials and the common real Gamma convention for fractional factorials.",
+          "hypotheses": "p is prime with p≥5, and n and k are positive integers.",
+          "reviewer": "site-review-MLThQYDkyDBAdMZTLMSH5RO6iP6n9K60dc-n8Cvz3YU",
+          "scope": "A347856's FORMULA supercongruence is the registered conjecture. The same entry's COMMENTS integrality and FORMULA generating-function algebraicity are distinct statements, as are the congruences of the sibling sequences.",
+          "source_statement": "OEIS A347856 revision 18, NAME and COMMENTS for the ratio, OFFSET for the index origin, and the FORMULA line beginning Conjectural congruences. Revision 2 establishes the author and original wording."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib natural factorials, Nat.Prime, Real.Gamma and Int.ModEq. The independent Lean correspondence check uses the integrality result at TrureTuring 6a75e45ffa17e072af804ba14016546336421869.",
+        "domains": "Natural indices for the sequence, real values via Gamma, integer witnesses and integer congruence, and natural p, n and k with the stated restrictions.",
+        "evidence": {
+          "audit_sha256": "20c805ba44b7535747a41c46def963bd5945af14146abb2b0a006348d2a4f565",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fda4b26c26d63058b63b2d2adfb4c99b7fdd009066849ae95cc999be7ab54e5"
+        },
+        "nonvacuity": "p=5 and n=k=1 meet all hypotheses. The Gamma arguments are positive at all natural indices. Whole-sequence integrality supplies integer witnesses.",
+        "preparer": "site-publication-7b0e811c19c149fc0d2467f81afc9ba007afdef2",
+        "reviewer": "site-review-MLThQYDkyDBAdMZTLMSH5RO6iP6n9K60dc-n8Cvz3YU",
+        "source_sha256": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c",
+        "target_digest": "787f414c8d3d62fcd421fec494f6e8700f84f11021ce7813ea5bac53069ce872"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "7b0e811c19c149fc0d2467f81afc9ba007afdef2",
         "sha256": "4fca61d5470444bea7054876807dab2633554decd26ccd0a68dbd57b904ead8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "787f414c8d3d62fcd421fec494f6e8700f84f11021ce7813ea5bac53069ce872"
     }
   }
